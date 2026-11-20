@@ -13,7 +13,6 @@ da=5.1 SURROUND-RETTELSE
 ru=ИСПРАВЛЕНИЕ ЗВУКА 5.1
 uk=ВИПРАВЛЕННЯ ЗВУКУ 5.1
 zh=5.1 环绕声修复
-ar=إصلاح الصوت المحيطي 5.1
 
 en=Makes the main menu remember 5.1 Surround.
 fr=Le menu principal retient le son Surround 5.1.
@@ -27,7 +26,6 @@ da=Får hovedmenuen til at huske 5.1 Surround.
 ru=Главное меню запоминает объемный звук 5.1.
 uk=Головне меню запам’ятовує об’ємний звук 5.1.
 zh=让主菜单记住 5.1 环绕声设置。
-ar=يجعل القائمة الرئيسية تتذكر الصوت المحيطي 5.1.
 
 en=ENABLED
 fr=ACTIVÉ
@@ -41,7 +39,6 @@ da=AKTIVERET
 ru=ВКЛЮЧЕНО
 uk=УВІМКНЕНО
 zh=启用
-ar=مفعل
 
 en=Ignore the menu's bogus 5.1 off command.
 fr=Ignore la fausse commande du menu qui coupe le 5.1.
@@ -55,4 +52,3 @@ da=Ignorér menuens falske kommando om at slå 5.1 fra.
 ru=Игнорировать ложную команду меню на отключение 5.1.
 uk=Ігнорувати хибну команду меню на вимкнення 5.1.
 zh=忽略菜单错误发出的 5.1 关闭命令。
-ar=تجاهل أمر إيقاف 5.1 الزائف من القائمة.
