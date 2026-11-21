@@ -1,4 +1,5 @@
-// ConvictionSurround - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionSurround - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe:
+// retail 1.04 and the Ubisoft Connect 2015 build; the addresses in comments are retail).
 //
 // Fixes the main menu's Audio Settings forgetting "5.1 Surround" (you pick 5.1, leave, come back: 2.0).
 //
@@ -31,24 +32,32 @@
 #include <stdarg.h>
 #include <string.h>
 #include <share.h>
+#include "scc.h"
 
 namespace {
 
-constexpr DWORD FN_ParseInt = 0x00443E52;     // int __cdecl(const char* stream, const char* key, int* out)
-constexpr DWORD FN_ParseFloat = 0x00443E1C;   // int __cdecl(const char* stream, const char* key, float* out)
-constexpr DWORD FN_Strfind = 0x004439C0;      // const char* __cdecl(const char* s, const char* find), case-insensitive
-constexpr DWORD FN_FlashCommand = 0x00D8B1D9; // only checked
+// Game addresses for the running build (ResolveAddresses; 0 = unknown build).
+DWORD FN_ParseInt = 0;     // int __cdecl(const char* stream, const char* key, int* out)
+DWORD FN_ParseFloat = 0;   // int __cdecl(const char* stream, const char* key, float* out)
+DWORD FN_Strfind = 0;      // const char* __cdecl(const char* s, const char* find), case-insensitive
+DWORD FN_FlashCommand = 0; // only checked
+
+void ResolveAddresses() {  //          retail 1.04   Ubisoft 2015
+    FN_ParseInt = scc::VA(0x00443E52, 0x00444715);
+    FN_ParseFloat = scc::VA(0x00443E1C, 0x004446DF);
+    FN_Strfind = scc::VA(0x004439C0, 0x00444283);
+    FN_FlashCommand = scc::VA(0x00D8B1D9, 0x00D8AF14);
+}
 
 struct Site {
-    DWORD call;       // address of the E8 call
-    DWORD target;     // expected callee
-    bool isFloat;
+    DWORD call[2];    // address of the E8 call: retail 1.04, Ubisoft 2015
+    bool isFloat;     // expected callee: FN_ParseFloat, else FN_ParseInt
     const char* what;
 };
 constexpr Site kSites[] = {
-    {0x00D8BC42, FN_ParseInt, false, "5.1 / 2.0 radio (INDEX 0/2)"},
-    {0x00D8BC04, FN_ParseFloat, true, "volume sliders (INDEX 4-6)"},
-    {0x00D8BBBD, FN_ParseFloat, true, "preset (INDEX 7)"},
+    {{0x00D8BC42, 0x00D8B97D}, false, "5.1 / 2.0 radio (INDEX 0/2)"},
+    {{0x00D8BC04, 0x00D8B93F}, true, "volume sliders (INDEX 4-6)"},
+    {{0x00D8BBBD, 0x00D8B8F8}, true, "preset (INDEX 7)"},
 };
 
 char g_dir[MAX_PATH];
@@ -145,6 +154,13 @@ bool WriteCall(DWORD at, const void* fn) {
 }
 
 void Install() {
+    int build = scc::GameBuild();
+    Log("Game build: %s", scc::BuildName(build));
+    ResolveAddresses();
+    if (!FN_FlashCommand) {
+        Log("not available on %s: nothing patched", scc::BuildName(build));
+        return;
+    }
     // The real guard is the call-target check below.
     const BYTE* h = reinterpret_cast<const BYTE*>(FN_FlashCommand);
     if (IsBadReadPtr(h, 1)) {
@@ -153,22 +169,24 @@ void Install() {
     }
     int ok = 0;
     for (const Site& s : kSites) {
+        DWORD call = s.call[build == scc::BUILD_UBI2015 ? 1 : 0];
+        DWORD target = s.isFloat ? FN_ParseFloat : FN_ParseInt;
         DWORD t = 0;
-        if (!ReadCall(s.call, &t)) {
-            Log("0x%08X (%s): not a call, skipped", s.call, s.what);
+        if (!ReadCall(call, &t)) {
+            Log("0x%08X (%s): not a call, skipped", call, s.what);
             continue;
         }
-        if (t != s.target) {
-            Log("0x%08X (%s): calls 0x%08X, expected 0x%08X (another mod or a different exe), skipped", s.call,
-                s.what, t, s.target);
+        if (t != target) {
+            Log("0x%08X (%s): calls 0x%08X, expected 0x%08X (another mod or a different exe), skipped", call,
+                s.what, t, target);
             continue;
         }
-        if (WriteCall(s.call, s.isFloat ? reinterpret_cast<const void*>(&StrictParseFloat)
-                                        : reinterpret_cast<const void*>(&StrictParseInt))) {
+        if (WriteCall(call, s.isFloat ? reinterpret_cast<const void*>(&StrictParseFloat)
+                                      : reinterpret_cast<const void*>(&StrictParseInt))) {
             ++ok;
-            Log("0x%08X (%s): strict VALUE parse installed", s.call, s.what);
+            Log("0x%08X (%s): strict VALUE parse installed", call, s.what);
         } else {
-            Log("0x%08X (%s): VirtualProtect failed", s.call, s.what);
+            Log("0x%08X (%s): VirtualProtect failed", call, s.what);
         }
     }
     Log("%d of %d sites patched", ok, (int)(sizeof kSites / sizeof kSites[0]));
