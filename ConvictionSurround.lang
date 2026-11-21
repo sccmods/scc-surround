@@ -1,0 +1,54 @@
+# ConvictionSurround: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=5.1 SURROUND FIX
+fr=CORRECTIF SURROUND 5.1
+it=CORREZIONE SURROUND 5.1
+de=5.1-SURROUND-FIX
+es=ARREGLO DE SONIDO 5.1
+nb=5.1 SURROUND-FIKS
+nl=5.1 SURROUND-FIX
+sv=5.1 SURROUND-FIX
+da=5.1 SURROUND-RETTELSE
+ru=ИСПРАВЛЕНИЕ ЗВУКА 5.1
+uk=ВИПРАВЛЕННЯ ЗВУКУ 5.1
+zh=5.1 环绕声修复
+
+en=Makes the main menu remember 5.1 Surround.
+fr=Le menu principal retient le son Surround 5.1.
+it=Fa ricordare al menu principale il Surround 5.1.
+de=Das Hauptmenü merkt sich 5.1 Surround.
+es=Hace que el menú principal recuerde el sonido envolvente 5.1.
+nb=Får hovedmenyen til å huske 5.1 Surround.
+nl=Laat het hoofdmenu 5.1 Surround onthouden.
+sv=Får huvudmenyn att komma ihåg 5.1 Surround.
+da=Får hovedmenuen til at huske 5.1 Surround.
+ru=Главное меню запоминает объемный звук 5.1.
+uk=Головне меню запам’ятовує об’ємний звук 5.1.
+zh=让主菜单记住 5.1 环绕声设置。
+
+en=ENABLED
+fr=ACTIVÉ
+it=ATTIVA
+de=AKTIVIERT
+es=ACTIVADO
+nb=AKTIVERT
+nl=INGESCHAKELD
+sv=AKTIVERAD
+da=AKTIVERET
+ru=ВКЛЮЧЕНО
+uk=УВІМКНЕНО
+zh=启用
+
+en=Ignore the menu's bogus 5.1 off command.
+fr=Ignore la fausse commande du menu qui coupe le 5.1.
+it=Ignora il falso comando del menu che disattiva il 5.1.
+de=Den falschen 5.1-Aus-Befehl des Menüs ignorieren.
+es=Ignora la orden errónea del menú que desactiva el 5.1.
+nb=Ignorer menyens falske 5.1 av-kommando.
+nl=Negeer het onterechte uitschakelcommando voor 5.1 uit het menu.
+sv=Ignorera menyns felaktiga kommando att stänga av 5.1.
+da=Ignorér menuens falske kommando om at slå 5.1 fra.
+ru=Игнорировать ложную команду меню на отключение 5.1.
+uk=Ігнорувати хибну команду меню на вимкнення 5.1.
+zh=忽略菜单错误发出的 5.1 关闭命令。
