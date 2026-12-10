@@ -169,7 +169,7 @@ void Install() {
     }
     int ok = 0;
     for (const Site& s : kSites) {
-        DWORD call = s.call[build == scc::BUILD_UBI2015 ? 1 : 0];
+        DWORD call = scc::VA(s.call[0], s.call[1]);
         DWORD target = s.isFloat ? FN_ParseFloat : FN_ParseInt;
         DWORD t = 0;
         if (!ReadCall(call, &t)) {
